@@ -1,0 +1,33 @@
+/dts-v1/;
+/plugin/;
+
+
+/ {
+    compatible = "brcm,bcm2835";
+
+    fragment@0 {
+        target = <&i2c1>;
+
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            mcp23008: mcp23008@20 {
+                compatible = "org,mcp23008";
+                reg = <0x20>;
+                status = "okay";
+                gpio-controller;
+                #gpio-cells = <2>;
+                gpio-line-names = 
+                    "LED0",
+                    "LED1",
+                    "LED2",
+                    "LED3",
+                    "LED4",
+                    "LED5",
+                    "LED6",
+                    "LED7";
+            };
+        };
+    };
+};
